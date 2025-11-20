@@ -1,0 +1,27 @@
+
+
+| 表名             | 中文名稱 |               用途                         | 關聯對象                 |
+| -------------- | -----------| ---------------------------------------    | ------------------------ |
+| `member`       | 會員表     | 儲存使用者帳號、密碼、信箱等登入資訊       | `orders`、`cart`         |
+| `product`      | 商品表     | 儲存商品名稱、價格、庫存、分類等資訊       | `cart`、`order_detail`   |
+| `cart`         | 購物車表   | 儲存會員暫時選擇的商品與數量               | `member`、`product`      |
+| `orders`       | 訂單表     | 儲存會員完成結帳的訂單資訊（總金額、日期） | `member`、`order_detail` |
+| `order_detail` | 訂單明細表 | 儲存每筆訂單內的商品細項                   | `orders`、`product`      |
+
+
+
+===============================================================================================================
+
+
+
+| 使用者操作     | 資料表影響                                  | 對應程式                 |
+| --------- | -------------------------------------- | -------------------- |
+| 註冊帳號      | `member` 新增資料                          | `AddMember.java`     |
+| 登入        | `member` 查詢驗證                          | `Login.java`         |
+| 瀏覽商品      | `product` 查詢                           | `ProductPanel.java`  |
+| 加入購物車     | `cart` 新增或更新數量                         | `CartDaoImpl.java`   |
+| 查看購物車     | `cart` + `product` JOIN 查詢             | `CartPanel.java`     |
+| 刪除購物車項目   | `cart` 刪除資料                            | `CartPanel.java`     |
+| 結帳付款      | `orders`、`order_detail` 新增資料，`cart` 清空 | `PaymentDialog.java` |
+| 查看訂單紀錄    | `orders` 查詢                            | `OrderPanel.java`    |
+| 查看明細 / 列印 | `order_detail` 查詢                      | `OrderPanel.java`    |

@@ -1,0 +1,18 @@
+# Eclipse / IntelliJ
+.classpath
+.project
+.settings/
+.idea/
+*.iml
+
+# Build / compiled
+/bin/
+/build/
+/target/
+*.class
+*.jar
+
+# Logs / temp
+*.log
+*.tmp
+.DS_Store
